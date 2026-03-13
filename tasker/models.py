@@ -26,3 +26,25 @@ class Task:
     status: Status = Status.TODO
     tags: List[str] = field(default_factory=list)
     due: Optional[date] = None
+
+    def is_overdue(self, today: Optional[date] = None) -> bool:
+        """True if the task has a past due date and isn't done."""
+        if self.due is None or self.status == Status.DONE:
+            return False
+        return self.due < (today or date.today())
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id, "title": self.title,
+            "priority": int(self.priority), "status": int(self.status),
+            "tags": list(self.tags),
+            "due": self.due.isoformat() if self.due else None,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Task":
+        due = date.fromisoformat(d["due"]) if d.get("due") else None
+        return cls(id=d["id"], title=d["title"],
+                   priority=Priority(d.get("priority", 2)),
+                   status=Status(d.get("status", 0)),
+                   tags=list(d.get("tags", [])), due=due)
