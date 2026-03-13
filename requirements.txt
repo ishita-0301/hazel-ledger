@@ -1,0 +1,2 @@
+# runtime: none (standard library only)
+pytest>=7.0
