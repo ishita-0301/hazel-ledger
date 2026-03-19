@@ -41,3 +41,13 @@ class TaskStore:
         for key, value in fields.items():
             setattr(task, key, value)
         return True
+
+    def save(self, path: str) -> None:
+        data = [t.to_dict() for t in self.all()]
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+
+    def load(self, path: str) -> None:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        self._tasks = {d["id"]: Task.from_dict(d) for d in data}
