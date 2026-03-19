@@ -23,3 +23,21 @@ class TaskStore:
 
     def remove(self, task_id: int) -> bool:
         return self._tasks.pop(task_id, None) is not None
+
+    def next_id(self) -> int:
+        return max(self._tasks, default=0) + 1
+
+    def complete(self, task_id: int) -> bool:
+        task = self._tasks.get(task_id)
+        if task is None:
+            return False
+        task.status = Status.DONE
+        return True
+
+    def update(self, task_id: int, **fields) -> bool:
+        task = self._tasks.get(task_id)
+        if task is None:
+            return False
+        for key, value in fields.items():
+            setattr(task, key, value)
+        return True
