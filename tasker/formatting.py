@@ -14,3 +14,18 @@ def format_task(task: Task) -> str:
 
 def format_table(tasks: List[Task]) -> str:
     return "\n".join(format_task(t) for t in tasks)
+
+
+_COLORS = {
+    Priority.LOW: "\033[37m", Priority.MEDIUM: "\033[36m",
+    Priority.HIGH: "\033[33m", Priority.URGENT: "\033[31m",
+}
+_RESET = "\033[0m"
+
+
+def colorize(task: Task) -> str:
+    return _COLORS.get(task.priority, "") + format_task(task) + _RESET
+
+
+def priority_label(priority: Priority) -> str:
+    return priority.name.title()
