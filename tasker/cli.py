@@ -31,3 +31,37 @@ def cmd_add(store: TaskStore, args) -> Task:
     task = Task(store.next_id(), args.title, Priority(args.priority),
                 tags=list(args.tag), due=due)
     return store.add(task)
+
+
+def cmd_list(store: TaskStore) -> str:
+    return format_table(store.all())
+
+
+def cmd_done(store: TaskStore, task_id: int) -> bool:
+    return store.complete(task_id)
+
+
+def cmd_rm(store: TaskStore, task_id: int) -> bool:
+    return store.remove(task_id)
+
+
+def main(argv=None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    store = TaskStore()
+    if args.command == "add":
+        task = cmd_add(store, args)
+        print("added #%d: %s" % (task.id, task.title))
+    elif args.command == "list":
+        print(cmd_list(store))
+    elif args.command == "done":
+        print("done" if cmd_done(store, args.id) else "not found")
+    elif args.command == "rm":
+        print("removed" if cmd_rm(store, args.id) else "not found")
+    else:
+        parser.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
