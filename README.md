@@ -12,3 +12,12 @@ A tiny, dependency-free command-line task manager written in Python.
 ```bash
 pip install -e .
 ```
+
+## Usage
+
+```bash
+tasker add "Write the report" -p 3 -t work -d tomorrow
+tasker list
+tasker done 1
+tasker rm 1
+```
