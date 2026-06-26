@@ -21,3 +21,12 @@ tasker list
 tasker done 1
 tasker rm 1
 ```
+
+## Commands
+
+| Command | Description          |
+|---------|----------------------|
+| `add`   | Add a new task       |
+| `list`  | List all tasks       |
+| `done`  | Mark a task complete |
+| `rm`    | Remove a task        |
