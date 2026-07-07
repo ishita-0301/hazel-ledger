@@ -1,4 +1,4 @@
-# hazel-ledger
+# CLI Task Manager
 
 A tiny, dependency-free command-line task manager written in Python.
 
